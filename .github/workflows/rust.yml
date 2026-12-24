@@ -11,7 +11,7 @@ jobs:
   pre-commit:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
     - uses: andrewaylett/pre-commit-action@d5206708b5c52733fd0a7e8c4080f3ee9a460982 # v4
 
   check:
@@ -22,13 +22,13 @@ jobs:
       actions: read
 
     steps:
-    - uses: actions/checkout@v5
-    - uses: dtolnay/rust-toolchain@stable
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       id: toolchain
       with:
         components: rustfmt, clippy
 
-    - uses: actions/cache@v4
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
       id: cache-registry
       with:
         path: |
@@ -40,7 +40,7 @@ jobs:
           ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}-
           ${{ runner.os }}-cargo-registry-
 
-    - uses: actions/cache@v4
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
       id: cache-toolchain-dependent
       with:
         path: |
@@ -84,13 +84,13 @@ jobs:
         - 1.63.0
 
     steps:
-    - uses: actions/checkout@v5
-    - uses: dtolnay/rust-toolchain@master
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
       id: toolchain
       with:
         toolchain: ${{ matrix.rust }}
 
-    - uses: actions/cache@v4
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
       id: cache-registry
       with:
         path: |
@@ -103,7 +103,7 @@ jobs:
           ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}-
           ${{ runner.os }}-cargo-registry-
 
-    - uses: actions/cache@v4
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
       id: cache-toolchain-dependent
       with:
         path: |
@@ -128,11 +128,11 @@ jobs:
     - pre-commit
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     steps:
-    - uses: actions/checkout@v5
-    - uses: dtolnay/rust-toolchain@stable
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+    - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       id: toolchain
 
-    - uses: actions/cache@v4
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
       id: cache-registry
       with:
         path: |
@@ -145,7 +145,7 @@ jobs:
           ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}-
           ${{ runner.os }}-cargo-registry-
 
-    - uses: actions/cache@v4
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
       id: cache-toolchain-dependent
       with:
         path: |
