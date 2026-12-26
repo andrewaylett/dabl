@@ -33,7 +33,7 @@ repos:
     pass_filenames: false
     files: "Cargo\\.(lock|toml)"
 - repo: https://github.com/andrewaylett/pre-commit-hooks
-  rev: v0.7.0
+  rev: v0.10.0
   hooks:
   - id: init-hooks
   - id: cargo-fmt
