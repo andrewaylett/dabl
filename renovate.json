@@ -1,7 +1,7 @@
 {
   "extends": [
     "config:recommended",
-    "github>andrewaylett/renovate-config#v2",
+    "github>andrewaylett/renovate-config#v3",
     ":assignAndReview(andrewaylett)"
   ]
 }
